@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Панель модератора | Skillmate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;600;700&amp;family=Marck+Script&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">Skillmate</a>
+    <nav class="main-nav" aria-label="Головне меню"><ul><li><a href="index.html">До каталогу</a></li></ul></nav>
+  </header>
+
+  <main class="admin" id="top">
+    <h1>Панель модератора</h1>
+    <form class="admin__login" id="login-form">
+      <div class="form__row">
+        <label for="token">Токен адміністратора</label>
+        <input type="password" id="token" name="token" autocomplete="off" required>
+      </div>
+      <button class="btn btn--primary" type="submit">Увійти</button>
+    </form>
+    <p class="admin__msg" id="admin-msg" role="status"></p>
+
+    <div class="table-wrap">
+      <table class="table" id="table" hidden>
+        <caption class="visually-hidden">Список спеціалістів і заявок</caption>
+        <thead>
+          <tr><th scope="col">ID</th><th scope="col">Імʼя</th><th scope="col">Спеціалізація</th><th scope="col">Пошта</th><th scope="col">Статус</th><th scope="col">Дії</th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+
+    <dialog class="dialog" id="edit-dialog" aria-labelledby="edit-title">
+      <form id="edit-form" method="dialog">
+        <h2 id="edit-title">Редагування профілю</h2>
+        <div><label for="e-name">Імʼя та прізвище</label><input type="text" id="e-name" maxlength="80"></div>
+        <div><label for="e-spec">Спеціалізація</label>
+          <select id="e-spec"><option>SMM</option><option>Таргетована реклама</option><option>Дизайн</option><option>Відео та монтаж</option><option>Копірайтинг</option></select></div>
+        <div><label for="e-city">Місто</label>
+          <select id="e-city"><option value="kyiv">Київ</option><option value="lviv">Львів</option><option value="other">Інше</option></select></div>
+        <div><label for="e-format">Формат роботи</label>
+          <select id="e-format"><option value="online">Онлайн</option><option value="offline">Офлайн</option><option value="hybrid">Гібридно</option></select></div>
+        <div><label for="e-exp">Досвід</label>
+          <select id="e-exp"><option value="lt1">до 1 року</option><option value="1to3">від 1 до 3 років</option><option value="gt3">від 3 років</option></select></div>
+        <div><label for="e-price">Вартість від, ₴</label><input type="text" id="e-price" inputmode="numeric" maxlength="7"></div>
+        <div><label for="e-desc">Опис</label><textarea id="e-desc" rows="4" maxlength="300"></textarea></div>
+        <p class="form__error" id="e-error" role="alert"></p>
+        <div class="dialog__actions">
+          <button class="btn btn--ghost" id="e-cancel" type="button">Скасувати</button>
+          <button class="btn btn--primary" type="submit">Зберегти</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+  <script src="js/admin.js" defer></script>
+</body>
+</html>
